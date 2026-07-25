@@ -1,121 +1,217 @@
-# ResearchFlow AI
+<div align="center">
 
-A multi-agent AI research assistant. You ask a question (optionally attaching
-PDFs), and six LangGraph agents collaborate to plan, search, read your
-documents, aggregate everything, write a structured Markdown report, and
-critique/revise it before showing it to you - all streamed live to the UI.
+# 🔬 ResearchFlow AI
 
+### **Multi-Agent AI Research Assistant**
+
+ResearchFlow AI is an intelligent research assistant that automates the entire research workflow. Ask a question, optionally upload PDFs, and multiple AI agents collaborate to search the web, analyze documents, retrieve relevant knowledge, generate a structured report, and critique the final output before presenting it through a real-time streaming interface.
+
+<p>
+  <img src="https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi"/>
+  <img src="https://img.shields.io/badge/LangGraph-AI-black?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/LangChain-blue?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql"/>
+  <img src="https://img.shields.io/badge/ChromaDB-VectorDB-purple?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Groq-LLM-red?style=for-the-badge"/>
+</p>
+
+**React • FastAPI • LangGraph • LangChain • PostgreSQL • ChromaDB • HuggingFace Embeddings • Groq**
+
+</div>
+
+---
+
+# 📖 Overview
+
+ResearchFlow AI is a full-stack AI-powered research assistant built using **LangGraph multi-agent orchestration** and **Retrieval-Augmented Generation (RAG)**.
+
+Instead of relying on a single LLM response, the system coordinates multiple specialized AI agents that plan the research, search the web, analyze uploaded PDFs, retrieve contextual information, write a professional report, and critique the generated output before presenting it to the user.
+
+The entire workflow is streamed live to the frontend using **Server-Sent Events (SSE)**, allowing users to watch each research stage in real time.
+
+---
+
+# ✨ Features
+
+- 🔍 AI-Powered Research Assistant
+- 🌐 Live Web Search (Tavily + DuckDuckGo)
+- 📄 PDF Upload & Document Analysis
+- 🤖 Multi-Agent Workflow using LangGraph
+- 🧠 Retrieval-Augmented Generation (RAG)
+- 📚 ChromaDB Semantic Search
+- 📝 AI Generated Research Reports
+- ✅ Critic Agent for Report Review
+- ⚡ Real-Time Streaming (Server-Sent Events)
+- 📥 Export Research Reports as PDF
+- 📂 Research History (PostgreSQL)
+- 📱 Responsive React Interface
+
+---
+
+# 🛠 Tech Stack
+
+| Frontend | Backend | AI | Database |
+|-----------|-----------|-----------|-----------|
+| React (Vite) | FastAPI | LangChain | PostgreSQL |
+| TypeScript | Python | LangGraph | ChromaDB |
+| Tailwind CSS | SQLAlchemy | Groq API | |
+| React Markdown | Uvicorn | HuggingFace Embeddings | |
+| jsPDF | Pydantic | Tavily Search | |
+
+---
+
+# 🏛 System Architecture
+
+```text
+                   User Research Query
+                            │
+                            ▼
+                  Planner Agent
+                            │
+        ┌───────────┬─────────────┬─────────────┐
+        ▼           ▼             ▼
+ Search Agent   PDF Reader   Vector Retrieval
+        │           │             │
+        └───────────┴─────────────┘
+                    │
+                    ▼
+          Knowledge Aggregator
+                    │
+                    ▼
+              Writer Agent
+                    │
+                    ▼
+              Critic Agent
+                    │
+                    ▼
+           Final Research Report
+                    │
+                    ▼
+          React Streaming Interface
 ```
-Planner → Search Agent → PDF Reader → Knowledge Aggregator → Writer ⇄ Critic
+
+---
+
+# 📸 Screenshots
+
+## 🏠 Dashboard
+
+```text
+docs/images/dashboard.png
 ```
 
-## Stack
+---
 
-**Backend:** FastAPI, LangGraph, LangChain, SQLAlchemy + PostgreSQL, ChromaDB,
-PyMuPDF, HuggingFace `all-MiniLM-L6-v2` embeddings, Groq LLM, Tavily +
-DuckDuckGo search, Server-Sent Events for streaming.
+## 📄 Generated Report
 
-**Frontend:** React + Vite + TypeScript, Tailwind CSS, react-markdown, jsPDF.
-
-## Project layout
-
-```
-research-flow-ai/
-├── backend/
-│   └── app/
-│       ├── main.py            # FastAPI app + routers
-│       ├── config.py          # env var settings
-│       ├── database.py        # SQLAlchemy engine/session
-│       ├── models/            # ORM tables (chat, research)
-│       ├── schemas/           # Pydantic request/response models
-│       ├── services/          # llm, vector store, pdf parsing, search
-│       ├── agents/            # the 6 LangGraph agents + graph wiring
-│       ├── api/                # REST routes
-│       └── core/               # logging
-│   ├── tests/
-│   └── requirements.txt
-└── frontend/
-    └── src/
-        ├── components/         # ResearchForm, PdfUpload, Timeline, etc.
-        ├── api/client.ts        # SSE stream parser + REST calls
-        └── types/
+```text
+docs/images/report.png
 ```
 
-## 1. Prerequisites
+---
 
-- Python 3.11+
-- Node.js 18+
-- A running PostgreSQL instance (local install, or any hosted Postgres)
-- Free API keys:
-  - Groq: https://console.groq.com
-  - Tavily: https://tavily.com
+# ⚙ Installation
 
-## 2. Backend setup (no Docker)
+## Clone Repository
+
+```bash
+git clone https://github.com/yourusername/researchflow-ai.git
+
+cd researchflow-ai
+```
+
+---
+
+## Backend Setup
 
 ```bash
 cd backend
+
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+
+# Windows
+venv\Scripts\activate
+
+# Linux / macOS
+source venv/bin/activate
 
 pip install -r requirements.txt
-
-cp .env.example .env
-# edit .env: set GROQ_API_KEY, TAVILY_API_KEY, and DATABASE_URL
 ```
 
-Create the database (once):
+Create a `.env`
+
+```env
+DATABASE_URL=postgresql://username:password@localhost:5432/researchflow
+
+GROQ_API_KEY=your_groq_api_key
+
+TAVILY_API_KEY=your_tavily_api_key
+```
+
+Run Backend
 
 ```bash
-# using psql
-createdb researchflow
+uvicorn app.main:app --reload
 ```
 
-Run the API (tables are auto-created on startup via `init_db()`):
+Backend
 
-```bash
-uvicorn app.main:app --reload --port 8000
+```
+http://localhost:8000
 ```
 
-The first run will download the `all-MiniLM-L6-v2` embedding model
-(~80MB) - this can take a minute.
+Swagger Documentation
 
-Visit http://localhost:8000/docs for interactive API docs, and
-http://localhost:8000/api/health to confirm it's up.
+```
+http://localhost:8000/docs
+```
 
-## 3. Frontend setup
+---
+
+## Frontend Setup
 
 ```bash
 cd frontend
+
 npm install
+
 npm run dev
 ```
 
-Visit http://localhost:5173. The Vite dev server proxies `/api/*` calls to
-`http://localhost:8000` (see `vite.config.ts`), so both servers need to be
-running.
+Frontend
 
-## 4. Running tests
-
-```bash
-cd backend
-pytest
+```
+http://localhost:5173
 ```
 
-## 5. How a research run works
+---
 
-1. You submit a question (+ optional PDFs) → `POST /api/research/stream`.
-2. The backend creates a `ResearchSession` row and starts the LangGraph
-   pipeline, streaming an SSE event after every agent node finishes.
-3. Each event updates the timeline + (on the final event) the dashboard
-   cards and Markdown report in the UI.
-4. The full session (report, sources, per-agent timeline) is persisted to
-   Postgres so it shows up in the History sidebar afterwards.
+# 🧠 LangGraph Multi-Agent Workflow
 
-## Notes for extending this project
-
-- **Parallelizing Search + PDF Reader:** currently they run sequentially
-  for simplicity/traceability. `agents/graph.py` has a comment showing
-  where to fan them out in parallel with LangGraph.
-- **Auth:** there's no user/auth layer - add one before deploying publicly.
-- **Migrations:** tables are created with `Base.metadata.create_all` for
-  simplicity. For a real production app, switch to Alembic migrations.
+```text
+                    User Question
+                          │
+                          ▼
+                  Planner Agent
+                          │
+          ┌───────────────┼───────────────┐
+          ▼               ▼               ▼
+   Search Agent     PDF Reader     Vector Retriever
+          │               │               │
+          └───────────────┼───────────────┘
+                          ▼
+              Knowledge Aggregator
+                          │
+                          ▼
+                   Writer Agent
+                          │
+                          ▼
+                   Critic Agent
+                          │
+                          ▼
+              Final Markdown Report
+                          │
+                          ▼
+             Stream Response to React UI
+```
