@@ -1,0 +1,72 @@
+# =====================================
+# Python
+# =====================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Environment Variables
+.env
+*.env
+
+# =====================================
+# Backend
+# =====================================
+backend/chroma_db/
+backend/uploads/
+backend/logs/
+backend/*.db
+backend/*.sqlite3
+
+# =====================================
+# Frontend
+# =====================================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.cache/
+
+# =====================================
+# VS Code
+# =====================================
+.vscode/
+!.vscode/extensions.json
+
+# =====================================
+# Operating System
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# Logs
+# =====================================
+*.log
+logs/
+
+# =====================================
+# Build Files
+# =====================================
+build/
+dist/
+
+# =====================================
+# Misc
+# =====================================
+*.tmp
+*.bak
+*.swp
