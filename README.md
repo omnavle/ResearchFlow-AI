@@ -97,17 +97,13 @@ The entire workflow is streamed live to the frontend using **Server-Sent Events 
 
 ## 🏠 Dashboard
 
-```text
 docs/images/dashboard.png
-```
 
 ---
 
 ## 📄 Generated Report
 
-```text
 docs/images/report.png
-```
 
 ---
 
@@ -187,31 +183,36 @@ http://localhost:5173
 
 ---
 
-# 🧠 LangGraph Multi-Agent Workflow
+
+# 🔄 Research Execution Flow
 
 ```text
-                    User Question
-                          │
-                          ▼
-                  Planner Agent
-                          │
-          ┌───────────────┼───────────────┐
-          ▼               ▼               ▼
-   Search Agent     PDF Reader     Vector Retriever
-          │               │               │
-          └───────────────┼───────────────┘
-                          ▼
-              Knowledge Aggregator
-                          │
-                          ▼
-                   Writer Agent
-                          │
-                          ▼
-                   Critic Agent
-                          │
-                          ▼
-              Final Markdown Report
-                          │
-                          ▼
-             Stream Response to React UI
+User submits a research question
+            │
+            ▼
+Planner Agent creates research plan
+            │
+            ▼
+Search Agent gathers web information
+            │
+            ▼
+PDF Reader extracts uploaded documents
+            │
+            ▼
+Vector Store retrieves relevant context
+            │
+            ▼
+Knowledge Aggregator merges all sources
+            │
+            ▼
+Writer Agent generates report
+            │
+            ▼
+Critic Agent reviews & improves report
+            │
+            ▼
+Streaming Markdown Response
+            │
+            ▼
+Research History stored in PostgreSQL
 ```
