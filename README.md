@@ -97,13 +97,13 @@ The entire workflow is streamed live to the frontend using **Server-Sent Events 
 
 ## 🏠 Dashboard
 
-docs/images/dashboard.png
+![Dashboard](docs/images/dashboard.png)
 
 ---
 
 ## 📄 Generated Report
 
-docs/images/report.png
+![Report](docs/images/report.png)
 
 ---
 
